@@ -23,7 +23,7 @@ jobs:
           mkdir -p public/images
           cp index.html privacy.html terms.html accessibility.html policy.css safety.css frame.js images.js style.css appearance.css upload.css weather.css closet.css icons.js appearance.js picker.js upload.js weather.js closet.js app.js Lucide-LICENSE.txt public/
           for i in {0..15}; do cp "images/$i.webp" public/images/; done
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public
   publish:
