@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://api.open-meteo.com/v1/forecast; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Fitfolio — Outfit picker</title>
+<link rel="stylesheet" href="style.css?v=safety2"><link rel="stylesheet" href="upload.css?v=safety2">
+<script src="frame.js?v=safety2"></script>
+<script src="appearance.js?v=safety2"></script>
+<link rel="stylesheet" href="appearance.css?v=safety2">
+<link rel="stylesheet" href="weather.css?v=safety2">
+<link rel="stylesheet" href="closet.css?v=safety2">
+<link rel="stylesheet" href="safety.css?v=safety2">
+</head><body>
+<a class="skip" href="#main">Skip to wardrobe</a>
+<header class="bar">
+<button class="brand" aria-label="Fitfolio home"><svg width="37" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8a4 4 0 1 1 6 3.5q-2 1-2 3L36 24q4 4-1 4H5q-5 0-1-4l16-9.5"/></svg>Fitfolio</button>
+<nav><button class="active">Fit picker</button><button>Closet</button><button>Saved</button></nav>
+<div class="account">
+<div class="palette" role="group" aria-label="Site appearance">
+<button data-mode="light" title="Light mode" aria-label="Light mode"><i data-icon="sun"></i></button>
+<button data-mode="dark" title="Dark mode" aria-label="Dark mode"><i data-icon="moon"></i></button>
+<button data-mode="christmas" title="Christmas mode" aria-label="Christmas mode"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 6 10h3l-5 6h4l-3 3h14l-3-3h4l-5-6h3Z M12 19v3"/></svg></i></button>
+</div><button class="dark" id="add" aria-label="Add item"><i data-icon="plus"></i><span>Add item</span></button><button id="profile"><i></i><span>My closet</span></button></div>
+</header>
+<main id="main" tabindex="-1">
+<section id="hero">
+<div id="scenery" aria-hidden="true"></div>
+<div class="stage">
+<div id="announcement" role="status" class="sr"></div><div id="pieces"></div>
+<div class="center">
+<div class="preferences">
+<button class="theme" popovertarget="themes" aria-haspopup="menu" aria-controls="themes"><i id="mood"></i><span id="vibe"></span><i data-icon="chevron-down"></i></button>
+<button id="weather" aria-haspopup="dialog" aria-label="Weather settings"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M6 19a5 5 0 0 1-.8-9.9A7 7 0 0 1 18.7 11a4 4 0 0 1-.7 8Z"/></svg><span>Weather</span></button>
+</div>
+<small id="forecastSource" hidden>Rounded · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></small>
+<div id="themes" popover role="menu" aria-label="Choose theme"></div>
+<h1 tabindex="-1">Today’s <em>fit<svg viewBox="0 0 120 25" aria-hidden="true"><path fill="#ffba91" d="M1 18Q52 -2 113 5Q125 7 112 10Q53 11 12 23Q4 26 6 21L1 21Z"/></svg></em></h1>
+<div class="actions"><button class="dark" id="shuffle"><i data-icon="shuffle"></i>Shuffle fit</button><button class="round" id="save" aria-label="Save fit"><i data-icon="bookmark"></i></button></div>
+<div class="layers"><button id="mid"></button><button id="layer"></button><button id="accessory"></button></div>
+</div>
+<button id="motion" type="button">Pause motion</button>
+<div class="hint"><i data-icon="lock-keyhole"></i>Lock pieces to keep them when you shuffle</div>
+</div></section>
+<section id="closet" class="panel">
+<div class="row"><h2 tabindex="-1"><span id="closet-name">Demo closet</span> <small id="count"></small></h2>
+<button id="manage" hidden>Manage closet</button><div id="filters"></div><button id="search" aria-expanded="false" aria-controls="closet-search" class="round" aria-label="Search closet"><i data-icon="search"></i></button></div>
+<input id="closet-search" type="search" hidden placeholder="Search your closet" aria-label="Search your closet">
+<p class="sr" id="results" role="status"></p>
+<div id="grid"></div>
+</section>
+<section id="saved" class="panel" hidden><h2 tabindex="-1">Saved fits</h2><div id="looks"></div></section>
+</main>
+<footer>
+<a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>
+<a href="accessibility.html" target="_blank" rel="noopener noreferrer">Accessibility</a>
+<a href="terms.html" target="_blank" rel="noopener noreferrer">Terms</a>
+<button id="clearDemo">Clear demo saves</button>
+</footer>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="row"><h2 id="settingsTitle">Manage closet</h2><button class="round" id="closeSettings" aria-label="Close settings"><i data-icon="x"></i></button></div>
+<p>After 15 minutes of inactivity this closet locks. Locking clears weather and locks Fitfolio in other open tabs in this browser.</p>
+<button id="backup" class="dark">Download encrypted backup</button>
+<p>Keep the file and your current passphrase separately. To restore, create a new local closet with the backup file and that passphrase.</p>
+<section id="oldData" hidden><h3>Earlier browser data</h3>
+<p>Old unencrypted uploads and saved fits may belong to anyone who used this browser. Check that everything you need is in your encrypted closet before removing those copies.</p>
+<button id="eraseOld">Remove earlier local data</button></section>
+<p>Deleting this closet removes its encrypted copy and saved looks on this browser. Other closets and downloaded files stay intact.</p>
+<button id="deleteProfile">Delete this closet</button>
+<p id="manageStatus" role="status"></p></dialog>
+<dialog id="idle" aria-labelledby="idleTitle" aria-describedby="idleNote">
+<h2 id="idleTitle">Still here?</h2><p id="idleNote">Your closet will lock in one minute. Unsaved changes will be lost.</p>
+<button id="continue" class="dark" autofocus>Stay unlocked</button><button id="lockNow">Lock now</button></dialog>
+<dialog id="vault" aria-labelledby="vaultTitle">
+<div class="row"><h2 id="vaultTitle">My closet</h2><button class="round" id="leave" aria-label="Close"><i data-icon="x"></i></button></div>
+<p id="intro">Create a closet on this browser. Your passphrase encrypts the local copy. There’s no account recovery or device sync.</p>
+<form id="unlockForm">
+<label>Closet name<input id="owner" required maxlength="40" autocomplete="username" placeholder="First name or nickname"></label>
+<label>Passphrase<input id="secret" type="password" required minlength="12" maxlength="256" autocomplete="current-password" placeholder="At least 12 characters"></label>
+<div id="setup">
+<label>Repeat passphrase<input id="repeat" type="password" autocomplete="new-password" maxlength="256"></label>
+<label>Wardrobe file (optional)<input type="file" id="importFile" accept=".fitfolio,.ffbackup"></label>
+<label id="legacy" hidden><input type="checkbox" id="includeOld"> Copy previous uploads and saved fits from this browser. Original copies stay unencrypted.</label>
+<p>Choose a unique passphrase or use your backup’s passphrase to restore. Only import trusted files. Clearing browser data removes local closets.</p>
+</div>
+<p>Locks after 15 idle minutes. <a href="privacy.html" target="_blank" rel="noreferrer">Privacy and backups</a></p>
+<p id="vaultMessage" role="alert"></p>
+<button class="dark" id="enter">Create local closet</button>
+</form>
+<button id="toggleSetup">Unlock an existing closet</button>
+</dialog>
+<dialog id="climate" aria-labelledby="climate-title">
+<div class="row"><h2 id="climate-title">Weather</h2><button class="round" id="closeWeather" aria-label="Close weather"><i data-icon="x"></i></button></div>
+<p id="conditions" role="status"></p>
+<button id="locate">Use local weather</button>
+<p class="fine">Use your location rounded to 0.1° with <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> for the current feels-like temperature. It receives your IP and may log coordinates for 90 days. Refreshes every 30 minutes while visible until you turn it off, switch closets, lock or leave. <a href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">Provider privacy</a></p>
+<form id="manual">
+<label for="degrees">Or enter a temperature</label>
+<div class="reading"><input required id="degrees" type="number" step="any" inputmode="text" placeholder="Temperature"><select id="units" aria-label="Temperature unit"><option value="F">°F</option><option value="C">°C</option></select></div>
+<p id="suggestion" aria-live="polite"></p>
+<button type="submit" class="dark">Apply &amp; shuffle</button>
+</form>
+<button id="clearWeather">Turn off weather</button>
+</dialog>
+<dialog id="swap" aria-labelledby="swap-title"><div class="row"><h2 id="swap-title"></h2><button aria-label="Close" class="round"><i data-icon="x"></i></button></div><div class="choices"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js?v=safety2"></script><script src="picker.js?v=safety2"></script><script src="images.js?v=safety2"></script><script src="upload.js?v=safety2"></script><script src="weather.js?v=safety2"></script><script src="closet.js?v=safety2"></script><script src="app.js?v=safety2"></script>
+</body></html>

@@ -1,0 +1,48 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const vm=require('node:vm')
+const {execFileSync}=require('node:child_process')
+const read=path=>fs.readFileSync(path,'utf8')
+const html=read('index.html')
+const tracked=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean)
+const samples=Array.from({length:16},(_,i)=>'images/'+i+'.webp')
+assert.deepEqual(tracked.filter(f=>f.startsWith('images/')).sort(),samples.sort())
+assert(!tracked.some(f=>/\.(fitfolio|private\.json)$|(^|\/)\.env($|\.)/i.test(f)))
+assert(html.includes("script-src 'self'")&&html.includes("form-action 'none'")&&!html.includes('unsafe-inline'))
+assert(!/<script(?![^>]* src=)|\son\w+=/i.test(html))
+for(const path of tracked.filter(f=>f.endsWith('.js'))){
+  const source=read(path)
+  new vm.Script(source)
+  assert(!/data:image\/\w+;base64,[a-z0-9+/]{1000}/i.test(source))
+}
+const ctx=vm.createContext({window:{}})
+vm.runInContext("const categories=['Shirts','Bottoms','Shoes','Accessories','Jackets','Midlayers']\n"+read('picker.js'),ctx)
+const categories=['Shirts','Bottoms','Shoes','Accessories','Jackets','Midlayers']
+const items=categories.flatMap((category,i)=>Array.from({length:25},(_,j)=>({id:'piece-'+i+'-'+j,category,name:'Sample'})))
+const current=categories.map((_,i)=>'piece-'+i+'-0')
+for(const temp of [30,90]){
+ const result=ctx.window.pickFit('Casual',items,current,new Set(['Shirts']),temp)
+ assert.equal(result[0],current[0])
+ assert.equal(!!result[4],temp<55)
+ assert.equal(!!result[5],temp<68)
+}
+console.log('Public asset list, browser policy, syntax and picker checks passed')
+const workflow=read('.github/workflows/pages.yml')
+const published=workflow.match(/^ +cp (.+) public\/$/m)[1].split(' ')
+const allowed=['index.html','terms.html','privacy.html','accessibility.html','policy.css','safety.css','frame.js','images.js','style.css','appearance.css','upload.css','weather.css','closet.css','icons.js','appearance.js','picker.js','upload.js','weather.js','closet.js','app.js','Lucide-LICENSE.txt']
+assert.deepEqual(published.sort(),allowed.sort())
+assert.deepEqual(tracked.sort(),[...allowed,...samples,'.gitignore','.nojekyll','.github/dependabot.yml','.github/workflows/pages.yml','README.md','tests/check.cjs'].sort())
+for(const file of allowed.filter(f=>f.endsWith('.html'))){
+ const page=read(file)
+ assert(page.includes('Content-Security-Policy')&&page.includes('src="frame.js')&&!page.includes('unsafe-inline'))
+}
+const images=vm.createContext({atob})
+vm.runInContext(read('images.js'),images)
+for(const f of samples)assert(images.imagePixels(fs.readFileSync(f),true)>0)
+assert.throws(()=>images.storedPixels('data:image/svg+xml;base64,AA=='))
+assert.throws(()=>images.imagePixels(Buffer.alloc(2)))
+const png=Buffer.from('89504e470d0a1a0a0000000d494844520000200000002000','hex')
+assert.throws(()=>images.imagePixels(png))
+png.writeUInt32BE(100,16)
+assert.equal(images.imagePixels(png),819200)
+console.log('Release allowlist and image dimension checks passed')

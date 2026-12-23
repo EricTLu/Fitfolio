@@ -1,0 +1,22 @@
+.preferences,.reading{display:flex;align-items:center;gap:9px}
+#weather,#locate,.reading>*{background:var(--sheet);border:1px solid var(--line);color:var(--ink)}
+#weather{padding:0 15px;gap:7px;font-size:14px}
+#weather svg,#climate a{color:var(--accent)}
+#weather.enabled{background:var(--soft)}
+#climate{width:min(92vw,390px);padding:23px;border:1px solid var(--line);border-radius:25px;box-shadow:0 24px 90px #10101833}
+#climate::backdrop{background:#10101850;backdrop-filter:blur(7px)}
+#climate h2{font-size:36px}
+#climate p{font-size:14px;line-height:1.45;color:var(--muted);margin:12px 0}
+#climate .fine{font-size:12px}
+#climate button:not(.round){width:100%}
+#manual{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}
+.reading{margin-top:9px}
+.reading>*{font-size:16px;min-width:0;padding:11px;border-radius:12px}
+#degrees{flex:1}
+#clearWeather{margin-top:6px;font-size:14px}
+#locate:disabled{opacity:.6;cursor:wait}
+@media(max-width:760px){#weather{height:40px;padding:0 11px;font-size:13px}.preferences{gap:6px}}
+@media(max-width:760px){
+ .stage .p1 .round{bottom:10%}
+ .preferences .theme{padding-inline:11px;gap:6px}
+}

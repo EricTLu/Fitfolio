@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Privacy and backups — Fitfolio</title>
+<link rel="stylesheet" href="policy.css"><script src="frame.js"></script></head>
+<body><header><a href="./">← Fitfolio</a></header><main><h1>Privacy and backups</h1>
+<h2>What stays in your browser</h2>
+<p>Fitfolio is a public demo with local closets. Your passphrase, clothing photos and private outfits stay in your browser unless you export or share them. Fitfolio has no account server, analytics or advertising scripts. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> hosts the files and logs visitor IP addresses for security.</p>
+<p>Closet contents are encrypted in IndexedDB. A hash of the closet name, salts and version information remain readable. Use a nickname and a strong, unique passphrase. Other sites under erictlu.github.io share this browser storage boundary. Only unlock on a trusted device. Anyone using an unlocked tab can see your closet.</p>
+<h2>Back up before deleting</h2>
+<p>Open Closet → Manage closet → Download encrypted backup. Keep your passphrase separately. Test the .ffbackup by creating another local closet under a different name with the file and original passphrase. Older .fitfolio import files are unencrypted. Keep them private. There is no passphrase reset or cloud recovery.</p>
+<p>Local records persist until deleted or cleared by the browser. Manage closet can delete the open profile or remove previous unencrypted uploads and saves shared by this browser. Those older copies can remain after import. These controls leave downloaded files alone. Demo saves, appearance, motion and setup preferences use unencrypted local storage. Use Clear demo saves in the demo footer. Clearing all site data may also affect other projects on this origin.</p>
+<h2>Optional weather</h2>
+<p>Enter a temperature manually to avoid sending a location. Use local weather asks your browser for location and sends coordinates rounded to 0.1° to <a href="https://open-meteo.com/en/terms">Open-Meteo</a>. It receives your IP address and may log coordinates for 90 days. Readings refresh every 30 minutes while visible. Turning weather off, switching closets, locking or leaving clears the reading and stops refreshes. Revoke location permission separately in browser settings.</p>
+<p><a href="https://github.com/EricTLu/Fitfolio/issues/new">Contact Fitfolio on GitHub</a>. Reports are public. Leave out sensitive details, passwords, locations and personal files.</p>
+</main><nav><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms of use</a></nav></body></html>

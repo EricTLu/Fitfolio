@@ -1,0 +1,41 @@
+name: Publish Fitfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check and assemble only public files
+        run: |
+          node tests/check.cjs
+          mkdir -p public/images
+          cp index.html privacy.html terms.html accessibility.html policy.css safety.css frame.js images.js style.css appearance.css upload.css weather.css closet.css icons.js appearance.js picker.js upload.js weather.js closet.js app.js Lucide-LICENSE.txt public/
+          for i in {0..15}; do cp "images/$i.webp" public/images/; done
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: public
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

@@ -1,0 +1,105 @@
+#piece-upload {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: white;
+  color: #17191c;
+  font: 500 14px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  width: min(420px, 94vw);
+  max-height: 92dvh;
+  border: 0;
+  border-radius: 28px;
+  box-sizing: border-box;
+  padding: 24px;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 90px #17191c20;
+}
+#piece-upload::backdrop { background: #17191c44; backdrop-filter: blur(8px) }
+#piece-upload [hidden] { display: none }
+#piece-upload form, #piece-upload label { display: grid; gap: 8px }
+#piece-upload form { gap: 16px }
+#piece-upload header, #piece-upload .piece-clean {
+  display: flex;
+  position: static;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  height: auto;
+  border: none;
+}
+#piece-upload h2 { font-weight: 600; line-height: 1.2; font-family: inherit; font-size: 24px; letter-spacing: -.04em; margin: 0 }
+#piece-upload button,
+#piece-upload select,
+#piece-upload input[type=text] {
+  box-sizing: border-box;
+  border: none;
+  border-radius: 14px;
+  background: #f3f4f6;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  padding: 0 14px;
+  width: 100%;
+  height: 46px;
+}
+#piece-upload button { display: grid; place-items: center; border-radius: 99px; cursor: pointer }
+#piece-upload header button { width: 32px; height: 32px; padding: 0 }
+#piece-upload button[type=submit] { background: #17191c; color: white; height: 50px; margin-top: 4px }
+#piece-upload button:disabled { opacity: .4; cursor: default }
+#piece-upload .piece-photo {
+  position: relative;
+  background: #f5f5f7;
+  border-radius: 18px;
+  height: clamp(130px, 26dvh, 240px);
+  place-items: center;
+  overflow: hidden;
+}
+#piece-upload input[type=file] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+#piece-upload .piece-photo:focus-within { outline: 2px solid #5433eb }
+#piece-upload img { position: absolute; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply }
+#piece-upload span { display: grid; justify-items: center; gap: 10px }
+#piece-upload img:not([hidden]) + span {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 12px;
+  padding: 7px 12px;
+  background: #fffffff0;
+  border-radius: 24px;
+}
+#piece-upload small { text-align: center; color: #64666c; font-size: 13px; margin-top: -6px }
+#piece-upload small:empty { display: none }
+#piece-upload input[type=checkbox] {
+  appearance: none;
+  margin: 0;
+  background: #dedee2;
+  width: 44px;
+  height: 26px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+#piece-upload input[type=checkbox]::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #0002;
+  margin: 2px;
+}
+#piece-upload input:checked { background: #17191c }
+#piece-upload input:checked::before { transform: translateX(18px) }
+@media (prefers-reduced-motion: no-preference) {
+  #piece-upload input::before { transition: transform .2s }
+  #piece-upload[open] { animation: piece-show .28s ease-out }
+}
+@keyframes piece-show { from { opacity: 0; transform: translateY(14px) scale(.98) } }

@@ -1,0 +1,42 @@
+:root{--boundary:#796e60}
+:root[data-mode=dark]{--boundary:#b4b0d1}
+:root[data-mode=christmas]{--boundary:#accdb8}
+a{color:var(--accent);text-underline-offset:3px}
+#vault input:not([type=checkbox]),.reading>*,input[type=search],#piece-upload input[type=text],#piece-upload select,#piece-upload .piece-photo,#piece-upload input[type=checkbox],.theme,.round,#weather,.layers button,#profile,#filters button,#themes,#locate,#settings button,#manage,#toggleSetup,#clearWeather{border:1px solid var(--boundary)}
+:root input::placeholder{color:var(--muted);opacity:1}
+#themes button:focus-visible,:focus-visible,#piece-upload .piece-photo:focus-within{
+ outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)
+}
+#themes button:focus-visible{outline-offset:-4px}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
+@media(forced-colors:active){#themes button:focus-visible,:focus-visible{outline:3px solid Highlight}}
+footer{display:flex;align-items:center;justify-content:center;gap:14px 24px;flex-wrap:wrap;padding:22px 15px;border-top:1px solid var(--line);font-size:14px}
+footer a,footer button,#motion{color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+footer button{padding:0;background:transparent}
+#motion{position:absolute;right:2%;bottom:2%;font-size:13px;background:transparent;height:34px;padding:0 8px}
+.paused *{animation:none!important;transition:none!important}
+.paused #scenery b{display:none}
+@media(prefers-reduced-motion:reduce){#motion{display:none}}
+#forecastSource{position:absolute;top:-23px;font-size:12px;color:var(--ink)}
+#forecastSource a{color:inherit}
+#settings,#idle{max-width:min(92vw,420px);max-height:88dvh;border-radius:24px;border:1px solid var(--boundary);padding:22px;line-height:1.55}
+#settings h2,#idle h2{font-size:32px}
+#settings::backdrop,#idle::backdrop{background:#10101899;backdrop-filter:blur(7px)}
+#settings button:not(.round),#idle button{width:100%;margin-top:6px;height:auto;min-height:44px}
+#manage{font-size:14px}
+#settings #deleteProfile,#settings #eraseOld{color:var(--accent)}
+#vault a:focus-visible{outline-offset:1px}
+#profile,.layers button{flex-shrink:0}
+#closet h2{overflow-wrap:anywhere;min-width:0}
+#closet>.row{flex-wrap:wrap}
+#closet:has(#manage:not([hidden])) #filters{order:4;width:100%;justify-content:flex-start;flex-wrap:wrap}
+#piece-upload input:checked::before{transform:translateX(17px)}
+@media(max-width:760px){
+ .stage{margin-bottom:36px}
+ #motion{bottom:-31px;right:50%;transform:translateX(50%);white-space:nowrap}
+ .stage:has(#forecastSource:not([hidden])) .piece:is(.p0,.p1,.p4,.p5){top:14%;height:22%}
+ .stage:has(#forecastSource:not([hidden])) #forecastSource{top:-21px}
+ #closet:has(#manage:not([hidden])) h2{max-width:100%;width:100%}
+ #closet:has(#manage:not([hidden])) #manage{margin-right:auto}
+}
+@media(max-width:380px){.layers button{font-size:11px;padding-inline:5px}.preferences .theme,#weather{padding-inline:8px}}

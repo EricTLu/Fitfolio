@@ -1,0 +1,30 @@
+#profile{padding:0 13px;gap:6px;background:var(--soft);font-size:14px;white-space:nowrap}
+#profile svg{width:16px}
+#vault{width:min(410px,94vw);max-height:90dvh;border:1px solid var(--line);border-radius:26px;padding:24px}
+#vault::backdrop{background:#14121670;backdrop-filter:blur(6px)}
+#vault h2{font-size:35px}
+#vault p{color:var(--muted);font-size:14px;line-height:1.45}
+#vault label{display:block;font-size:14px;margin:12px 0}
+#vault input:not([type=checkbox]){display:block;border:1px solid var(--line);background:var(--sheet);border-radius:12px;padding:10px;width:100%;margin-top:6px;font-size:16px}
+#vault input[type=file]{font-size:13px}
+#vault #vaultMessage{color:var(--ink);font-weight:600}
+#enter,#toggleSetup{width:100%}
+#toggleSetup{font-size:14px;margin-top:6px}
+.personal>.round.flip:has(+button){left:7px;right:auto}
+#toast{max-width:95vw;white-space:normal;text-align:center}
+@media(min-width:761px) and (max-width:1150px), (max-width:520px){
+ #add span{display:none}#add{padding:0;width:36px}
+ .account{gap:6px}
+}
+@media(min-width:761px) and (max-width:900px),(max-width:389px){
+ #profile span{display:none}#profile{width:36px;padding:0}
+}
+@media(max-width:760px){#profile{height:35px;font-size:13px}.panel h2{overflow-wrap:anywhere;max-width:83%}}
+@media(max-width:350px){.palette button{width:26px}.account{gap:3px}#profile,#add{width:31px}}
+
+@media(max-width:389px){
+ #add[hidden]+#profile{width:auto;padding:0 8px;font-size:12px;gap:4px}
+ #add[hidden]+#profile span{display:inline}
+}
+@media(min-width:761px) and (max-width:870px){nav button{padding:0 10px}}
+@media(min-width:390px) and (max-width:450px){#profile{padding:0 8px}.bar{padding-inline:3%}}

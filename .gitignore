@@ -1,0 +1,9 @@
+.env*
+*.fitfolio
+*.private.json
+.DS_Store
+node_modules/
+
+*.bundle
+Fitfolio-review.md
+*.ffbackup
